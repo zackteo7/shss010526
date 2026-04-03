@@ -931,21 +931,43 @@
   }
 
   // Submit
-  document.getElementById('screening-form').addEventListener('submit', function(e) {
+  document.getElementById('screening-form').addEventListener('submit', async function(e) {
     e.preventDefault();
     if (!validateSection(6)) return;
 
-    // Collect all data
-    const data = {};
-    new FormData(this).forEach((v, k) => { data[k] = v; });
-    data['location'] = document.getElementById('location').options[document.getElementById('location').selectedIndex]?.text;
-    console.log('Form data:', data);
+    const submitBtn = document.querySelector('.btn-submit');
+    submitBtn.textContent = 'Submitting…';
+    submitBtn.disabled = true;
 
-    // Show success
-    document.querySelector('.form-wrap').style.display = 'none';
-    document.querySelector('.progress-wrap').style.display = 'none';
-    document.getElementById('success-wrap').style.display = 'block';
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    // Resolve location display text
+    const locEl = document.getElementById('location');
+    const locText = locEl.options[locEl.selectedIndex]?.text || '';
+
+    const formData = new FormData(this);
+    formData.set('location', locText);
+
+    try {
+      const res = await fetch('https://formspree.io/f/mojpnzpr', {
+        method: 'POST',
+        body: formData,
+        headers: { 'Accept': 'application/json' }
+      });
+
+      if (res.ok) {
+        document.querySelector('.form-wrap').style.display = 'none';
+        document.querySelector('.progress-wrap').style.display = 'none';
+        document.getElementById('success-wrap').style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        submitBtn.textContent = 'Submit Application ✓';
+        submitBtn.disabled = false;
+        alert('Something went wrong. Please try again or contact us directly.');
+      }
+    } catch (err) {
+      submitBtn.textContent = 'Submit Application ✓';
+      submitBtn.disabled = false;
+      alert('Network error. Please check your connection and try again.');
+    }
   });
 
   // Init
