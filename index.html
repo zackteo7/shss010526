@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Receptionist Role – Candidate Screening | The Talent People</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0f1f3d;
+    --blue: #1a3a8f;
+    --accent: #2563eb;
+    --accent-light: #dbeafe;
+    --warn: #dc2626;
+    --warn-light: #fee2e2;
+    --ok: #16a34a;
+    --ok-light: #dcfce7;
+    --mid: #f0f4ff;
+    --border: #cbd5e1;
+    --text: #1e293b;
+    --muted: #64748b;
+    --white: #ffffff;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--mid);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* Header */
+  .header {
+    background: var(--navy);
+    padding: 28px 0 24px;
+    text-align: center;
+  }
+  .header-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .logo-mark {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+  }
+  .logo-sq {
+    width: 10px;
+    height: 10px;
+    background: var(--accent);
+    border-radius: 1px;
+  }
+  .logo-bar {
+    width: 5px;
+    height: 22px;
+    background: var(--white);
+    border-radius: 1px;
+  }
+  .logo-text {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 18px;
+    color: var(--white);
+    letter-spacing: 0.3px;
+  }
+  .header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px;
+    color: var(--white);
+    font-weight: 400;
+    letter-spacing: 0.2px;
+    margin-bottom: 6px;
+  }
+  .header-sub {
+    font-size: 13px;
+    color: #93c5fd;
+    font-weight: 400;
+  }
+
+  /* Role pill */
+  .role-banner {
+    background: var(--accent);
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .role-pill {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .role-pill::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: #93c5fd;
+    border-radius: 50%;
+  }
+
+  /* Progress bar */
+  .progress-wrap {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 24px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .progress-bar {
+    height: 4px;
+    background: var(--border);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 99px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+
+  /* Form container */
+  .form-wrap {
+    max-width: 720px;
+    margin: 40px auto 60px;
+    padding: 0 20px;
+  }
+
+  /* Section card */
+  .section {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 32px;
+    margin-bottom: 24px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 8px rgba(15,31,61,0.05);
+    display: none;
+    animation: fadeIn 0.3s ease;
+  }
+  .section.active { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-num {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--navy);
+    margin-bottom: 4px;
+    font-weight: 400;
+  }
+  .section-desc {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 28px;
+    line-height: 1.6;
+  }
+
+  /* Field */
+  .field {
+    margin-bottom: 22px;
+  }
+  .field:last-child { margin-bottom: 0; }
+
+  label.field-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 8px;
+    line-height: 1.5;
+  }
+  .required-star { color: var(--warn); margin-left: 2px; }
+
+  .hint {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 5px;
+    font-weight: 400;
+  }
+
+  /* Inputs */
+  select, input[type="number"], input[type="text"], textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background: var(--white);
+    appearance: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+  }
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2364748b' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 40px;
+  }
+  select:focus, input:focus, textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+  }
+  textarea {
+    resize: vertical;
+    min-height: 100px;
+    line-height: 1.6;
+  }
+  input[type="number"] { -moz-appearance: textfield; }
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; }
+
+  /* Radio / checkbox group */
+  .radio-group, .check-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .radio-group.inline, .check-group.inline {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .radio-opt, .check-opt {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+  }
+  .radio-opt input[type="radio"],
+  .check-opt input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--accent);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .radio-opt span, .check-opt span {
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.4;
+  }
+
+  /* Conditional field */
+  .conditional {
+    margin-top: 14px;
+    padding: 16px;
+    background: #f8faff;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    display: none;
+  }
+  .conditional.show { display: block; }
+  .conditional .field-label { font-size: 13px; }
+
+  /* Location badge */
+  .loc-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 10px;
+    transition: all 0.3s;
+    display: none;
+  }
+  .loc-badge.near {
+    background: var(--ok-light);
+    color: var(--ok);
+  }
+  .loc-badge.far {
+    background: var(--warn-light);
+    color: var(--warn);
+  }
+  .loc-badge svg { width: 14px; height: 14px; }
+
+  /* Salary row */
+  .salary-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .salary-prefix {
+    position: relative;
+  }
+  .salary-prefix input {
+    padding-left: 44px;
+  }
+  .prefix-label {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    border-right: 1.5px solid var(--border);
+    background: #f8faff;
+    border-radius: 8px 0 0 8px;
+  }
+
+  /* Navigation */
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+  }
+  .btn {
+    padding: 11px 28px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+    letter-spacing: 0.2px;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--white);
+  }
+  .btn-primary:hover { background: #1d4ed8; transform: translateY(-1px); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--muted);
+    border: 1.5px solid var(--border);
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-submit {
+    background: var(--navy);
+    color: var(--white);
+    padding: 13px 36px;
+    font-size: 15px;
+  }
+  .btn-submit:hover { background: var(--blue); }
+
+  /* Validation */
+  .field-error {
+    font-size: 12px;
+    color: var(--warn);
+    margin-top: 5px;
+    display: none;
+    font-weight: 500;
+  }
+  .field-error.show { display: block; }
+  .input-invalid {
+    border-color: var(--warn) !important;
+    box-shadow: 0 0 0 3px rgba(220,38,38,0.1) !important;
+  }
+
+  /* Success screen */
+  .success-wrap {
+    max-width: 520px;
+    margin: 80px auto 60px;
+    text-align: center;
+    padding: 0 20px;
+    display: none;
+  }
+  .success-icon {
+    width: 72px;
+    height: 72px;
+    background: var(--ok-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+  }
+  .success-icon svg { width: 36px; height: 36px; color: var(--ok); }
+  .success-wrap h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    color: var(--navy);
+    margin-bottom: 12px;
+    font-weight: 400;
+  }
+  .success-wrap p {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* Footer */
+  .form-footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: -20px;
+    margin-bottom: 40px;
+  }
+
+  @media (max-width: 540px) {
+    .section { padding: 24px 20px; }
+    .salary-row { grid-template-columns: 1fr; }
+    .role-banner { gap: 12px; }
+    .header h1 { font-size: 21px; }
+    .btn { padding: 10px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="header">
+  <div class="header-logo">
+    <div class="logo-mark">
+      <div class="logo-sq" style="align-self:flex-start; margin-top:4px;"></div>
+      <div class="logo-bar"></div>
+    </div>
+    <span class="logo-text">The Talent People</span>
+  </div>
+  <h1>Candidate Screening Form</h1>
+  <div class="header-sub">Receptionist — St. Hilda's Secondary School</div>
+</div>
+
+<!-- Role banner -->
+<div class="role-banner">
+  <span class="role-pill">Contract — 1 May 2026</span>
+  <span class="role-pill">Mon–Fri · 7:00am – 4:00pm</span>
+  <span class="role-pill">2 Tampines Street 82, S528986</span>
+</div>
+
+<!-- Progress -->
+<div class="progress-wrap">
+  <div class="progress-label">
+    <span id="prog-label">Section 1 of 6 — Right to Work</span>
+    <span id="prog-pct">0%</span>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="prog-fill"></div></div>
+</div>
+
+<!-- Form -->
+<form id="screening-form" novalidate>
+<div class="form-wrap">
+
+  <!-- SECTION 1: Right to Work -->
+  <div class="section active" id="sec-1">
+    <div class="section-num">Section 1 of 6</div>
+    <div class="section-title">Right to Work</div>
+    <div class="section-desc">We are required to confirm your eligibility to work in Singapore before proceeding.</div>
+
+    <div class="field">
+      <label class="field-label">Full Name <span class="required-star">*</span></label>
+      <input type="text" id="full-name" name="full-name" placeholder="As per NRIC / work pass" required>
+      <div class="field-error" id="err-name">Please enter your full name.</div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Contact Number <span class="required-star">*</span></label>
+      <input type="text" id="contact-num" name="contact-num" placeholder="e.g. 9123 4567" required>
+      <div class="field-error" id="err-contact">Please enter your contact number.</div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Are you a Singapore Citizen or Permanent Resident? <span class="required-star">*</span></label>
+      <div class="radio-group inline" id="rtw-group">
+        <label class="radio-opt"><input type="radio" name="rtw" value="yes" required> <span>Yes</span></label>
+        <label class="radio-opt"><input type="radio" name="rtw" value="no"> <span>No</span></label>
+      </div>
+      <div class="field-error" id="err-rtw">Please select an option.</div>
+
+      <div class="conditional" id="cond-passtype">
+        <div class="field">
+          <label class="field-label">What is your current work pass type? <span class="required-star">*</span></label>
+          <select id="passtype" name="passtype">
+            <option value="">— Select —</option>
+            <option>Employment Pass (EP)</option>
+            <option>S Pass</option>
+            <option>Work Permit</option>
+            <option>Long-Term Visit Pass Plus (LTVP+)</option>
+            <option>Dependent's Pass (with LOC)</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-row">
+      <span></span>
+      <button type="button" class="btn btn-primary" onclick="goNext(1)">Continue →</button>
+    </div>
+  </div>
+
+  <!-- SECTION 2: Availability -->
+  <div class="section" id="sec-2">
+    <div class="section-num">Section 2 of 6</div>
+    <div class="section-title">Availability</div>
+    <div class="section-desc">This role starts 1 May 2026. Please confirm your availability and flexibility.</div>
+
+    <div class="field">
+      <label class="field-label">Are you available to start on 1 May 2026? <span class="required-star">*</span></label>
+      <div class="radio-group inline" id="avail-group">
+        <label class="radio-opt"><input type="radio" name="avail" value="yes" required> <span>Yes</span></label>
+        <label class="radio-opt"><input type="radio" name="avail" value="negotiable"> <span>Negotiable</span></label>
+        <label class="radio-opt"><input type="radio" name="avail" value="no"> <span>No</span></label>
+      </div>
+      <div class="field-error" id="err-avail">Please select an option.</div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Are you comfortable with the hours Mon–Fri, 7:00am – 4:00pm? <span class="required-star">*</span></label>
+      <div class="radio-group inline" id="hours-group">
+        <label class="radio-opt"><input type="radio" name="hours" value="yes" required> <span>Yes</span></label>
+        <label class="radio-opt"><input type="radio" name="hours" value="no"> <span>No</span></label>
+      </div>
+      <div class="field-error" id="err-hours">Please select an option.</div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Are you open to a contract role? <span class="required-star">*</span></label>
+      <div class="radio-group inline" id="contract-group">
+        <label class="radio-opt"><input type="radio" name="contract" value="yes" required> <span>Yes</span></label>
+        <label class="radio-opt"><input type="radio" name="contract" value="open"> <span>Open to both</span></label>
+        <label class="radio-opt"><input type="radio" name="contract" value="no"> <span>No — prefer permanent</span></label>
+      </div>
+      <div class="field-error" id="err-contract">Please select an option.</div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">If offered, would you be open to extending the contract beyond December 2026? <span class="required-star">*</span></label>
+      <div class="radio-group inline" id="extend-group">
+        <label class="radio-opt"><input type="radio" name="extend" value="yes" required> <span>Yes</span></label>
+        <label class="radio-opt"><input type="radio" name="extend" value="depends"> <span>Depends on terms</span></label>
+        <label class="radio-opt"><input type="radio" name="extend" value="no"> <span>No</span></label>
+      </div>
+      <div class="field-error" id="err-extend">Please select an option.</div>
+    </div>
+
+    <div class="nav-row">
+      <button type="button" class="btn btn-ghost" onclick="goPrev(2)">← Back</button>
+      <button type="button" class="btn btn-primary" onclick="goNext(2)">Continue →</button>
+    </div>
+  </div>
+
+  <!-- SECTION 3: Location -->
+  <div class="section" id="sec-3">
+    <div class="section-num">Section 3 of 6</div>
+    <div class="section-title">Your Location</div>
+    <div class="section-desc">The school is located at Tampines Street 82. We assess proximity for reliability and ease of commute.</div>
+
+    <div class="field">
+      <label class="field-label">Which town or estate do you currently reside in? <span class="required-star">*</span></label>
+      <select id="location" name="location" onchange="handleLocation()">
+        <option value="">— Select your area —</option>
+        <optgroup label="Near the school (within ~4km)">
+          <option value="near">Tampines</option>
+          <option value="near">Simei</option>
+          <option value="near">Pasir Ris</option>
+          <option value="near">Loyang</option>
+          <option value="near">Upper Changi / Changi Village</option>
+          <option value="near">Bedok North</option>
+        </optgroup>
+        <optgroup label="Other areas">
+          <option value="far">Bedok (South / Central)</option>
+          <option value="far">Ubi / Kembangan</option>
+          <option value="far">Paya Lebar</option>
+          <option value="far">Hougang</option>
+          <option value="far">Sengkang</option>
+          <option value="far">Punggol</option>
+          <option value="far">Serangoon</option>
+          <option value="far">Toa Payoh</option>
+          <option value="far">Bishan</option>
+          <option value="far">Ang Mo Kio</option>
+          <option value="far">Yishun</option>
+          <option value="far">Woodlands</option>
+          <option value="far">Sembawang</option>
+          <option value="far">Canberra</option>
+          <option value="far">Bukit Timah / Bukit Batok</option>
+          <option value="far">Choa Chu Kang</option>
+          <option value="far">Jurong East / West</option>
+          <option value="far">Clementi</option>
+          <option value="far">Queenstown</option>
+          <option value="far">Buona Vista</option>
+          <option value="far">Bukit Merah</option>
+          <option value="far">Tanjong Pagar</option>
+          <option value="far">Kallang / Lavender</option>
+          <option value="far">Geylang</option>
+          <option value="far">Marine Parade</option>
+          <option value="far">Katong</option>
+          <option value="far">Mountbatten</option>
+          <option value="far">Novena</option>
+          <option value="far">Newton</option>
+          <option value="far">Orchard</option>
+          <option value="far">River Valley</option>
+          <option value="far">Outram</option>
+          <option value="far">Rochor</option>
+          <option value="far">Tengah</option>
+          <option value="far">Other</option>
+        </optgroup>
+      </select>
+      <div class="field-error" id="err-location">Please select your area.</div>
+
+      <div class="loc-badge near" id="loc-near">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+        Within 4km of the school — great for reliability
+      </div>
+      <div class="loc-badge far" id="loc-far">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></svg>
+        Outside 4km — please tell us about your commute plan below
+      </div>
+    </div>
+
+    <div class="conditional" id="cond-commute">
+      <div class="field">
+        <label class="field-label">How will you commute to Tampines Street 82 for a 7:00am start? <span class="required-star">*</span></label>
+        <select id="commute" name="commute">
+          <option value="">— Select —</option>
+          <option>MRT + walking / feeder bus</option>
+          <option>Own vehicle (car / motorcycle)</option>
+          <option>Bus only</option>
+          <option>Taxi / private hire (Grab etc.)</option>
+          <option>Carpool arrangement</option>
+          <option>Other</option>
+        </select>
+        <div class="hint">A 7:00am start in Tampines is manageable from most areas — we just want to confirm you've considered it.</div>
+      </div>
+    </div>
+
+    <div class="nav-row">
+      <button type="button" class="btn btn-ghost" onclick="goPrev(3)">← Back</button>
+      <button type="button" class="btn btn-primary" onclick="goNext(3)">Continue →</button>
+    </div>
+  </div>
+
+  <!-- SECTION 4: Experience & Qualifications -->
+  <div class="section" id="sec-4">
+    <div class="section-num">Section 4 of 6</div>
+    <div class="section-title">Experience & Qualifications</div>
+    <div class="section-desc">Help us understand your background so we can match you accurately to the role.</div>
+
+    <div class="field">
+      <label class="field-label">Years of admin or reception experience <span class="required-star">*</span></label>
+      <select id="exp-years" name="exp-years" required>
+        <option value="">— Select —</option>
+        <option>Less than 1 year</option>
+        <option>1 – 2 years</option>
+        <option>2 – 5 years</option>
+        <option>5 – 10 years</option>
+        <option>10+ years</option>
+      </select>
+      <div class="field-error" id="err-exp">Please select your experience range.</div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Highest academic qualification <span class="required-star">*</span></label>
+      <select id="qual" name="qual" required>
+        <option value="">— Select —</option>
+        <option>PSLE</option>
+        <option>GCE N Level</option>
+        <option>GCE O Level</option>
+        <option>GCE A Level</option>
+        <option>ITE / NITEC / Higher NITEC</option>
+        <option>Diploma</option>
+        <option>Degree</option>
+        <option>Postgraduate</option>
+        <option>Other</option>
+      </select>
+      <div class="field-error" id="err-qual">Please select your qualification.</div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Have you worked in a school or educational institution before? <span class="required-star">*</span></label>
+      <div class="radio-group inline">
+        <label class="radio-opt"><input type="radio" name="school-exp" value="yes" required> <span>Yes</span></label>
+        <label class="radio-opt"><input type="radio" name="school-exp" value="no"> <span>No</span></label>
+      </div>
+      <div class="field-error" id="err-school">Please select an option.</div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Have you worked in a customer-facing or front desk role? <span class="required-star">*</span></label>
+      <div class="radio-group inline">
+        <label class="radio-opt"><input type="radio" name="frontdesk" value="yes" required> <span>Yes</span></label>
+        <label class="radio-opt"><input type="radio" name="frontdesk" value="no"> <span>No</span></label>
+      </div>
+      <div class="field-error" id="err-frontdesk">Please select an option.</div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">MS Office proficiency (Word, Excel, Outlook) <span class="required-star">*</span></label>
+      <div class="radio-group inline">
+        <label class="radio-opt"><input type="radio" name="msoffice" value="proficient" required> <span>Proficient</span></label>
+        <label class="radio-opt"><input type="radio" name="msoffice" value="basic"> <span>Basic</span></label>
+        <label class="radio-opt"><input type="radio" name="msoffice" value="no"> <span>Not familiar</span></label>
+      </div>
+      <div class="field-error" id="err-msoffice">Please select an option.</div>
+    </div>
+
+    <div class="nav-row">
+      <button type="button" class="btn btn-ghost" onclick="goPrev(4)">← Back</button>
+      <button type="button" class="btn btn-primary" onclick="goNext(4)">Continue →</button>
+    </div>
+  </div>
+
+  <!-- SECTION 5: Compensation -->
+  <div class="section" id="sec-5">
+    <div class="section-num">Section 5 of 6</div>
+    <div class="section-title">Compensation</div>
+    <div class="section-desc">This helps us ensure the role is a fit for you financially before we proceed.</div>
+
+    <div class="salary-row">
+      <div class="field">
+        <label class="field-label">Last drawn monthly salary <span class="required-star">*</span></label>
+        <div class="salary-prefix">
+          <div class="prefix-label">S$</div>
+          <input type="number" id="last-sal" name="last-sal" placeholder="e.g. 2200" min="0" required>
+        </div>
+        <div class="field-error" id="err-lastsal">Please enter your last drawn salary.</div>
+        <div class="hint">Enter 0 if you are currently not employed.</div>
+      </div>
+      <div class="field">
+        <label class="field-label">Expected monthly salary <span class="required-star">*</span></label>
+        <div class="salary-prefix">
+          <div class="prefix-label">S$</div>
+          <input type="number" id="exp-sal" name="exp-sal" placeholder="e.g. 2400" min="0" required>
+        </div>
+        <div class="field-error" id="err-expsal">Please enter your expected salary.</div>
+      </div>
+    </div>
+
+    <div class="nav-row">
+      <button type="button" class="btn btn-ghost" onclick="goPrev(5)">← Back</button>
+      <button type="button" class="btn btn-primary" onclick="goNext(5)">Continue →</button>
+    </div>
+  </div>
+
+  <!-- SECTION 6: Key Questions -->
+  <div class="section" id="sec-6">
+    <div class="section-num">Section 6 of 6</div>
+    <div class="section-title">Anything Else?</div>
+    <div class="section-desc">Almost done. Feel free to share any additional context about your application.</div>
+
+    <div class="field">
+      <label class="field-label">Is there anything else you'd like us to know about your application?</label>
+      <textarea id="q-other" name="q-other" placeholder="Optional — any context, questions, or additional information..."></textarea>
+    </div>
+
+    <div class="nav-row">
+      <button type="button" class="btn btn-ghost" onclick="goPrev(6)">← Back</button>
+      <button type="submit" class="btn btn-primary btn-submit">Submit Application ✓</button>
+    </div>
+  </div>
+
+</div>
+</form>
+
+<!-- Success -->
+<div class="success-wrap" id="success-wrap">
+  <div class="success-icon">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+  </div>
+  <h2>Application Received</h2>
+  <p>Thank you for completing the screening form. Our team at The Talent People will review your responses and be in touch within <strong>2–3 business days</strong>.</p>
+  <br>
+  <p style="font-size:13px; color: #94a3b8;">EA Licence No. 24C2589 · The Talent People Pte. Ltd.</p>
+</div>
+
+<div class="form-footer">
+  <p>The Talent People Pte. Ltd. · EA Licence 24C2589 · UEN 202432943E</p>
+  <p style="margin-top:4px;">Your data is collected solely for recruitment purposes and handled in accordance with Singapore's PDPA.</p>
+</div>
+
+<script>
+  let currentSection = 1;
+  const totalSections = 6;
+
+  const sectionLabels = [
+    'Right to Work',
+    'Availability',
+    'Location',
+    'Experience & Qualifications',
+    'Compensation',
+    'Key Questions'
+  ];
+
+  function updateProgress(sec) {
+    const pct = Math.round(((sec - 1) / totalSections) * 100);
+    document.getElementById('prog-fill').style.width = pct + '%';
+    document.getElementById('prog-pct').textContent = pct + '%';
+    document.getElementById('prog-label').textContent = `Section ${sec} of ${totalSections} — ${sectionLabels[sec - 1]}`;
+  }
+
+  // RTW conditional
+  document.querySelectorAll('input[name="rtw"]').forEach(r => {
+    r.addEventListener('change', () => {
+      const cond = document.getElementById('cond-passtype');
+      cond.classList.toggle('show', r.value === 'no' && r.checked);
+    });
+  });
+
+  // Location handling
+  function handleLocation() {
+    const sel = document.getElementById('location');
+    const val = sel.value;
+    const nearBadge = document.getElementById('loc-near');
+    const farBadge = document.getElementById('loc-far');
+    const commuteCond = document.getElementById('cond-commute');
+
+    nearBadge.style.display = 'none';
+    farBadge.style.display = 'none';
+    commuteCond.classList.remove('show');
+
+    if (val === 'near') {
+      nearBadge.style.display = 'inline-flex';
+    } else if (val === 'far') {
+      farBadge.style.display = 'inline-flex';
+      commuteCond.classList.add('show');
+    }
+  }
+
+  function validateSection(sec) {
+    let valid = true;
+
+    const clearErr = (id) => document.getElementById(id) && (document.getElementById(id).classList.remove('show'));
+    const showErr = (id) => { document.getElementById(id) && (document.getElementById(id).classList.add('show')); valid = false; };
+    const radioVal = (name) => { const r = document.querySelector(`input[name="${name}"]:checked`); return r ? r.value : null; };
+    const isInvalid = (el) => { el && el.classList.add('input-invalid'); };
+    const clearInvalid = (el) => { el && el.classList.remove('input-invalid'); };
+
+    if (sec === 1) {
+      clearErr('err-name'); clearErr('err-contact'); clearErr('err-rtw');
+      const nameEl = document.getElementById('full-name');
+      const contactEl = document.getElementById('contact-num');
+      clearInvalid(nameEl); clearInvalid(contactEl);
+      if (!nameEl.value.trim()) { showErr('err-name'); isInvalid(nameEl); }
+      if (!contactEl.value.trim()) { showErr('err-contact'); isInvalid(contactEl); }
+      if (!radioVal('rtw')) showErr('err-rtw');
+    }
+
+    if (sec === 2) {
+      ['avail','hours','contract','extend'].forEach(n => {
+        clearErr(`err-${n}`);
+        if (!radioVal(n)) showErr(`err-${n}`);
+      });
+    }
+
+    if (sec === 3) {
+      clearErr('err-location');
+      const loc = document.getElementById('location');
+      clearInvalid(loc);
+      if (!loc.value) { showErr('err-location'); isInvalid(loc); }
+    }
+
+    if (sec === 4) {
+      const expEl = document.getElementById('exp-years');
+      const qualEl = document.getElementById('qual');
+      clearErr('err-exp'); clearErr('err-qual');
+      clearErr('err-school'); clearErr('err-frontdesk'); clearErr('err-msoffice');
+      clearInvalid(expEl); clearInvalid(qualEl);
+      if (!expEl.value) { showErr('err-exp'); isInvalid(expEl); }
+      if (!qualEl.value) { showErr('err-qual'); isInvalid(qualEl); }
+      if (!radioVal('school-exp')) showErr('err-school');
+      if (!radioVal('frontdesk')) showErr('err-frontdesk');
+      if (!radioVal('msoffice')) showErr('err-msoffice');
+    }
+
+    if (sec === 5) {
+      const lastEl = document.getElementById('last-sal');
+      const expEl = document.getElementById('exp-sal');
+      clearErr('err-lastsal'); clearErr('err-expsal');
+      clearInvalid(lastEl); clearInvalid(expEl);
+      if (!lastEl.value && lastEl.value !== '0') { showErr('err-lastsal'); isInvalid(lastEl); }
+      if (!expEl.value) { showErr('err-expsal'); isInvalid(expEl); }
+    }
+
+    if (sec === 6) {
+      // No required fields in this section
+    }
+
+    return valid;
+  }
+
+  function goNext(from) {
+    if (!validateSection(from)) return;
+    document.getElementById(`sec-${from}`).classList.remove('active');
+    currentSection = from + 1;
+    document.getElementById(`sec-${currentSection}`).classList.add('active');
+    updateProgress(currentSection);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function goPrev(from) {
+    document.getElementById(`sec-${from}`).classList.remove('active');
+    currentSection = from - 1;
+    document.getElementById(`sec-${currentSection}`).classList.add('active');
+    updateProgress(currentSection);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Submit
+  document.getElementById('screening-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    if (!validateSection(6)) return;
+
+    // Collect all data
+    const data = {};
+    new FormData(this).forEach((v, k) => { data[k] = v; });
+    data['location'] = document.getElementById('location').options[document.getElementById('location').selectedIndex]?.text;
+    console.log('Form data:', data);
+
+    // Show success
+    document.querySelector('.form-wrap').style.display = 'none';
+    document.querySelector('.progress-wrap').style.display = 'none';
+    document.getElementById('success-wrap').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // Init
+  updateProgress(1);
+</script>
+</body>
+</html>
